@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Caixa da Cantina</title>
+</head>
+<body>
+    <h1>Caixa da Cantina</h1>
+    <p>Abra o console (F12) para ver o recibo.</p>
+
+    <script>
+        /*
+          CAIXA DA CANTINA JS
+          Autor(es): (coloque seu nome)
+          Turma: (coloque sua turma)
+
+          RESPOSTAS DO PASSO 6
+          1) Sem o Number() no codigo:
+             O prompt() sempre devolve texto, então o codigo vira a string "1",
+             não o número 1. O switch compara com igualdade estrita (===), e
+             "1" === 1 é falso. Por isso nenhum case bate e tudo cai no default:
+             o console mostra "Código 1 inválido: item ignorado" para cada
+             código, e no fim aparece "Nenhum item válido. Pedido cancelado."
+
+          2) Sem o break no case 1:
+             Aparecem 4 itens no recibo (Salgado, Suco, Pão de queijo e Bolo)
+             e o subtotal é R$ 22.50, mesmo pedindo só o código 1. Sem o break,
+             o programa não sai do switch: entra no case 1 e continua executando
+             os cases seguintes (2, 3 e 4) até encontrar o break do case 4.
+
+          3) HTML, JavaScript e a camada que falta:
+             O HTML cuida da estrutura e do conteúdo da página (o título h1 e o
+             parágrafo). O JavaScript cuida do comportamento: perguntar os
+             dados, calcular, decidir e mostrar o recibo. Falta o CSS, que
+             cuida da aparência (cores, fontes, tamanhos, espaçamentos).
+             Nessa página ele deixaria o título e o texto mais bonitos.
+
+          4) Tipagem dinâmica e tipagem fraca, com exemplos:
+             Dinâmica: o tipo é do valor, não da variável, e pode mudar.
+             Fraca: o JavaScript converte tipos sozinho em operações misturadas.
+             (os exemplos estão no código, logo abaixo; descomente para testar)
+        */
+
+        // Exemplos do Passo 6, pergunta 4 (descomente para testar):
+        // let total = 0;
+        // console.log(typeof total);        // "number"
+        // total = "R$ 0";
+        // console.log(typeof total);        // "string": a mesma variável mudou de tipo (dinâmica)
+        // let total2 = 10;
+        // console.log("Total: " + total2);  // "Total: 10": o número virou texto sozinho (fraca)
+
+        // ===== PASSO 2: entrada de dados =====
+        let nomeCliente = prompt("Nome do cliente:");
+        let qtdItens = Number(prompt("Quantos itens o cliente vai pedir?"));
+        let itens = [];
+        let total = 0;
+
+        // ===== PASSO 3: laço e cardápio =====
+        for (let i = 1; i <= qtdItens; i++) {
+            let codigo = Number(prompt(`Item ${i} - código (1 Salgado, 2 Suco, 3 Pão de queijo, 4 Bolo):`));
+
+            switch (codigo) {
+                case 1:
+                    itens.push("Salgado");
+                    total += 6.00;
+                    break;
+                case 2:
+                    itens.push("Suco");
+                    total += 5.00;
+                    break;
+                case 3:
+                    itens.push("Pão de queijo");
+                    total += 4.50;
+                    break;
+                case 4:
+                    itens.push("Bolo");
+                    total += 7.00;
+                    break;
+                default:
+                    console.log(`Código ${codigo} inválido: item ignorado`);
+            }
+        }
+
+        // ===== PASSO 4: decisão e recibo =====
+        if (itens.length === 0) {
+            console.log("Nenhum item válido. Pedido cancelado.");
+        } else {
+            let desconto = 0;
+            if (total >= 20) {
+                desconto = total * 0.10;
+            }
+            let totalPagar = total - desconto;
+
+            console.log("===== CANTINA JS =====");
+            console.log(`Cliente: ${nomeCliente}`);
+            console.log(`Itens (${itens.length}): ${itens.join(", ")}`);
+            console.log(`Subtotal: R$ ${total.toFixed(2)}`);
+            console.log(`Desconto: R$ ${desconto.toFixed(2)}`);
+            console.log(`Total a pagar: R$ ${totalPagar.toFixed(2)}`);
+        }
+    </script>
+</body>
+</html>
